@@ -3,29 +3,127 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HoopsGPT</title>
+    <title>HoopsPilot</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <main class="app-shell">
-      <section id="messages" class="messages" aria-live="polite"></section>
+    <main class="layout">
+      <aside class="hero-panel" aria-label="Basketball art">
+        <div class="hero-copy">
+          <p class="eyebrow">Performance Coach System</p>
+          <h1>HoopsPilot</h1>
+          <p class="lead">
+            Build your player profile once. Get direct basketball coaching plans every time.
+          </p>
+        </div>
 
-      <form id="chat-form" class="search-bar" autocomplete="off">
-        <label for="chat-input" class="sr-only">Message</label>
-        <textarea id="chat-input" name="question" rows="1" placeholder="Ask anything" required></textarea>
-        <button id="send-button" type="submit" aria-label="Send message">
-          <span class="send-icon" aria-hidden="true">↑</span>
-        </button>
-      </form>
-      <p id="live-status" class="sr-only" aria-live="polite"></p>
+        <div class="court-art" aria-hidden="true">
+          <div class="court-ring"></div>
+          <div class="court-ring court-ring-small"></div>
+          <div class="ball-core"></div>
+          <div class="ball-line ball-line-h"></div>
+          <div class="ball-line ball-line-v"></div>
+          <div class="ball-line ball-line-arc-a"></div>
+          <div class="ball-line ball-line-arc-b"></div>
+        </div>
+
+        <div class="hero-tags">
+          <span>Direct answers</span>
+          <span>Basketball only</span>
+          <span>Saved profile</span>
+        </div>
+      </aside>
+
+      <section class="main-panel">
+        <header class="panel-head">
+          <p id="state-label">Account</p>
+          <button id="logout-btn" class="ghost-btn hidden" type="button">Log out</button>
+        </header>
+
+        <section id="auth-view" class="view">
+          <h2>Get Started</h2>
+          <p class="muted">Create your account or log in to continue.</p>
+
+          <div class="mode-switch" role="tablist" aria-label="Authentication mode">
+            <button class="mode-btn active" type="button" data-auth-mode="signup">Sign Up</button>
+            <button class="mode-btn" type="button" data-auth-mode="login">Log In</button>
+          </div>
+
+          <form id="auth-form" class="stack-form" autocomplete="on">
+            <label class="field">
+              <span>Email</span>
+              <input id="auth-email" name="email" type="email" required autocomplete="email" />
+            </label>
+
+            <label class="field">
+              <span>Password</span>
+              <input
+                id="auth-password"
+                name="password"
+                type="password"
+                required
+                minlength="6"
+                autocomplete="current-password"
+              />
+            </label>
+
+            <button id="auth-submit" class="primary-btn" type="submit">Create Account</button>
+            <p id="auth-feedback" class="feedback" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section id="onboarding-view" class="view hidden">
+          <div class="onboarding-head">
+            <h2>Player Setup</h2>
+            <p id="step-meta" class="muted">Step 1 of 5</p>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <span id="progress-fill"></span>
+          </div>
+
+          <form id="onboarding-form" class="onboarding-form" autocomplete="off">
+            <div id="step-content" class="step-content"></div>
+            <p id="onboarding-feedback" class="feedback" aria-live="polite"></p>
+
+            <div class="step-actions">
+              <button id="prev-step-btn" class="ghost-btn" type="button">Back</button>
+              <button id="next-step-btn" class="primary-btn" type="submit">Next</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="coach-view" class="view hidden">
+          <div class="coach-head">
+            <h2>Coach Room</h2>
+            <button id="edit-profile-btn" class="ghost-btn" type="button">Edit Profile</button>
+          </div>
+
+          <div id="profile-pills" class="pill-wrap"></div>
+
+          <section id="chat-messages" class="chat-messages" aria-live="polite"></section>
+
+          <form id="chat-form" class="chat-form">
+            <label for="chat-input" class="sr-only">Message coach</label>
+            <textarea
+              id="chat-input"
+              name="question"
+              rows="1"
+              placeholder="Tell your coach what you need today..."
+              required
+            ></textarea>
+            <button id="chat-send-btn" class="primary-btn compact" type="submit">Send</button>
+          </form>
+        </section>
+      </section>
     </main>
 
-    <script src="./app.js"></script>
+    <script type="module" src="./app.js"></script>
   </body>
 </html>
