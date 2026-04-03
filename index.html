@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HoopsGPT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="messages" class="messages" aria-live="polite"></section>
+
+      <form id="chat-form" class="search-bar" autocomplete="off">
+        <label for="chat-input" class="sr-only">Message</label>
+        <textarea id="chat-input" name="question" rows="1" placeholder="Ask anything" required></textarea>
+        <button id="send-button" type="submit" aria-label="Send message">
+          <span class="send-icon" aria-hidden="true">↑</span>
+        </button>
+      </form>
+      <p id="live-status" class="sr-only" aria-live="polite"></p>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
